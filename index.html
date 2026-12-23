@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sangmet8 Fashion - Shop quần áo</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <header class="header">
+    <div class="logo" onclick="showPage('home')">Sangmet8<span>Fashion</span></div>
+    <nav class="nav">
+      <a href="#" onclick="showPage('home')">Trang chủ</a>
+      <a href="#" onclick="showPage('shop')">Xem mẫu</a>
+      <a href="#" onclick="showPage('history')">Lịch sử mua</a>
+    </nav>
+    <div class="header-right">
+      <button class="cart-btn" onclick="openCart()">🛒 <span id="cartCount">0</span></button>
+      <div id="userBox"></div>
+    </div>
+  </header>
+
+  <!-- ===== TRANG CHỦ ===== -->
+  <section id="page-home" class="page active">
+    <div class="hero">
+      <h1>Bộ sưu tập Đông 2026</h1>
+      <p>Phong cách trẻ trung – Giá sinh viên</p>
+      <button class="btn" onclick="showPage('shop')">Xem mẫu ngay</button>
+    </div>
+    <h2 class="section-title">Sản phẩm nổi bật</h2>
+    <div class="grid" id="featuredGrid"></div>
+  </section>
+
+  <!-- ===== XEM MẪU ===== -->
+  <section id="page-shop" class="page">
+    <h2 class="section-title">Tất cả mẫu</h2>
+    <div class="filters">
+      <input type="text" id="searchInput" placeholder="Tìm mẫu..." oninput="renderShop()">
+      <select id="categorySelect" onchange="renderShop()">
+        <option value="all">Tất cả loại</option>
+        <option value="Áo">Áo</option>
+        <option value="Quần">Quần</option>
+        <option value="Váy">Váy</option>
+        <option value="Áo khoác">Áo khoác</option>
+      </select>
+      <select id="sortSelect" onchange="renderShop()">
+        <option value="default">Sắp xếp</option>
+        <option value="asc">Giá tăng dần</option>
+        <option value="desc">Giá giảm dần</option>
+      </select>
+    </div>
+    <div class="grid" id="shopGrid"></div>
+  </section>
+
+  <!-- ===== LỊCH SỬ MUA HÀNG ===== -->
+  <section id="page-history" class="page">
+    <h2 class="section-title">Lịch sử mua hàng</h2>
+    <div id="historyList"></div>
+  </section>
+
+  <!-- ===== ĐĂNG NHẬP / ĐĂNG KÝ ===== -->
+  <section id="page-login" class="page">
+    <div class="auth-box">
+      <div class="tabs">
+        <button id="tabLogin" class="tab active" onclick="switchTab('login')">Đăng nhập</button>
+        <button id="tabRegister" class="tab" onclick="switchTab('register')">Đăng ký</button>
+      </div>
+
+      <form id="loginForm" onsubmit="login(event)">
+        <input type="text" id="loginUser" placeholder="Tên đăng nhập" required>
+        <input type="password" id="loginPass" placeholder="Mật khẩu" required>
+        <button class="btn full" type="submit">Đăng nhập</button>
+      </form>
+
+      <form id="registerForm" class="hidden" onsubmit="register(event)">
+        <input type="text" id="regName" placeholder="Họ và tên" required>
+        <input type="text" id="regUser" placeholder="Tên đăng nhập" required>
+        <input type="password" id="regPass" placeholder="Mật khẩu (ít nhất 4 ký tự)" minlength="4" required>
+        <button class="btn full" type="submit">Tạo tài khoản</button>
+      </form>
+      <p id="authMsg" class="msg"></p>
+    </div>
+  </section>
+
+  <!-- ===== POPUP CHI TIẾT MẪU ===== -->
+  <div class="modal" id="productModal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('productModal')">&times;</span>
+      <div class="detail">
+        <div class="detail-img" id="detailImg"></div>
+        <div class="detail-info">
+          <h3 id="detailName"></h3>
+          <p class="price" id="detailPrice"></p>
+          <p id="detailDesc"></p>
+          <p><b>Màu:</b></p>
+          <div class="options" id="colorOptions"></div>
+          <p><b>Size:</b></p>
+          <div class="options" id="sizeOptions"></div>
+          <p><b>Số lượng:</b>
+            <input type="number" id="qtyInput" value="1" min="1" max="10">
+          </p>
+          <button class="btn full" onclick="addToCart()">Thêm vào giỏ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== POPUP GIỎ HÀNG ===== -->
+  <div class="modal" id="cartModal">
+    <div class="modal-content">
+      <span class="close" onclick="closeModal('cartModal')">&times;</span>
+      <h3>Giỏ hàng của bạn</h3>
+      <div id="cartItems"></div>
+      <p class="total">Tổng: <span id="cartTotal">0đ</span></p>
+      <button class="btn full" onclick="checkout()">Thanh toán</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <footer class="footer">© 2026 Sangmet8 Fashion – Thời Trang Cao Câp </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
